@@ -1558,7 +1558,7 @@ class TestRedisCommands:
         assert r.get("k2") == b"abc"
 
     @skip_if_server_version_lt("8.3.224")
-    def test_delex_with_conditionon_nonstring_values(self, r):
+    def test_delex_with_condition_on_nonstring_values(self, r):
         r.lpush("nk", "x")
         with pytest.raises(redis.ResponseError):
             r.delex("nk", ifeq=b"x")
