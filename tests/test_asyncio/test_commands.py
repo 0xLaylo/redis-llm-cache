@@ -1089,7 +1089,7 @@ class TestRedisCommands:
         assert await r.get("k2") == b"abc"
 
     @skip_if_server_version_lt("8.3.224")
-    async def test_delex_with_conditionon_nonstring_values(self, r):
+    async def test_delex_with_condition_on_nonstring_values(self, r):
         await r.lpush("nk", "x")
         with pytest.raises(redis.ResponseError):
             await r.delex("nk", ifeq=b"x")
